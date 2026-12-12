@@ -58,8 +58,8 @@ export const ShardInfoSection = forwardRef<HTMLDivElement, ShardInfoSectionProps
     const reason: string = overrideReason.startsWith('!!!')
       ? 'Reason: ' + overrideReason.slice(3)
       : overrideReason.includes(' ')
-              ? `Reason: ${overrideReason}`
-              : t(`override:reason.${overrideReason}` as any);
+        ? `Reason: ${overrideReason}`
+        : t(`override:reason.${overrideReason}` as any);
     return (
       <small className='text-[0.8em]'>
         <p className='flex flex-row flex-wrap items-center justify-center gap-1'>
@@ -172,22 +172,15 @@ export const ShardInfoSection = forwardRef<HTMLDivElement, ShardInfoSectionProps
       </p>
       {!legTimeline && (
         <>
-          <small className='grid grid-flow-row-dense grid-cols-3 grid-rows-[auto_auto] place-items-center gap-x-2 lg:gap-x-8 tall:max-md:grid-flow-col-dense tall:max-md:grid-cols-[auto_auto] tall:max-md:grid-rows-3 tall:max-md:gap-y-2'>
-            {
-              // Shard Ordinals
-              Array.from({ length: 3 }, (_, i) => (
-                <span key={`ordinal.${i}`} className='font-semibold'>
-                  {t(`shard:ordinal.${i as 0 | 1 | 2}` as any)}
-                </span>
-              ))
-            }
+          <small className='my-1 flex flex-col flex-nowrap gap-1'>
             {
               // Shard Time
               info.occurrences.map(({ land, end }, i) => (
-                <span key={`time.${i}`}>
+                <p key={`time.${i}`}>
+                  <span className='font-mono'>#{i + 1}: </span>
                   <ClockNow time={land} strikeThroughPast showLocal /> -{' '}
                   <ClockNow time={end} strikeThroughPast showLocal />
-                </span>
+                </p>
               ))
             }
           </small>
